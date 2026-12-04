@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奧！迷路小舖 入口</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="迷路小舖">
+<meta name="theme-color" content="#EEECF7">
+<script>window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__bip=e;const b=document.getElementById("a2i");if(b)b.hidden=false});if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly shopfront, a little whimsical, calm
@@ -116,6 +123,35 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <div class="st"><div><b>上架賺文具幣</b><span>把文具放上貨架，賣出就有文具幣</span></div></div>
   <div class="st"><div><b>出門玩</b><span>看電影、看演唱會，收集票根做手帳，手帳能存檔到手機</span></div></div>
 </div>
+
+<style>
+.a2{display:flex;gap:14px;align-items:flex-start;margin-top:6px;padding:16px 18px;border:2px solid var(--ink);border-radius:16px;background:var(--paper)}
+.a2 img{flex:none;width:64px;height:64px;border-radius:15px;border:2px solid var(--ink)}
+.a2 b{display:block;font-size:18px}.a2 p{margin:4px 0 0;font-size:16px;color:var(--soft)}
+.a2 ol{margin:8px 0 0;padding-left:1.3em;font-size:16px;line-height:1.8}
+.a2 .alt{display:none}.a2.android .ios,.a2.ios .android{display:none}.a2.android .android,.a2.ios .ios{display:block}
+.a2 button{margin-top:10px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:var(--blue);color:#3d3d3d;font:inherit;font-weight:700;cursor:pointer}
+</style>
+<section id="a2box">
+<h2>放到手機桌面</h2>
+<div class="a2" id="a2card">
+  <img src="icons/icon-180.png" alt="迷路小舖的桌面圖示">
+  <div><b>像 App 一樣，點圖示就開店</b><p>不用下載，免費。放好後從桌面打開是全螢幕。</p>
+    <button id="a2i" type="button" hidden>直接安裝到手機桌面</button>
+    <ol class="alt ios"><li>用 Safari 打開這一頁（在 IG 裡請先點「⋯」→ 用外部瀏覽器開啟）</li><li>點下方的「分享」按鈕</li><li>選「加入主畫面」，再按「新增」</li></ol>
+    <ol class="alt android"><li>用 Chrome 打開這一頁</li><li>點右上角「⋮」</li><li>選「加到主畫面」或「安裝應用程式」</li></ol>
+    <p>已經玩過的人：桌面上的小舖是另一份存檔，請先在遊戲的設定「複製存檔碼」，到桌面小舖的設定貼上、按「套用」。</p>
+  </div>
+</div>
+</section>
+<script>
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const sa=(()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}})();
+if(sa)document.getElementById("a2box").hidden=true;
+document.getElementById("a2card").classList.add(ios?"ios":"android");
+const b=document.getElementById("a2i");if(window.__bip)b.hidden=false;
+b.onclick=()=>{const e=window.__bip;if(!e)return;e.prompt();e.userChoice.then(()=>{window.__bip=null;b.hidden=true}).catch(()=>{})};}
+</script>
 
 <style>
 .fb{margin:28px 0 0;padding:14px 16px;border:2px dashed var(--ink);border-radius:14px;font-size:17px;text-align:center}
