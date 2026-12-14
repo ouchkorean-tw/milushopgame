@@ -438,7 +438,7 @@ const IMG={"a_out": "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000
    wh    = where to find the code, shown on the code card (which IG post)
    A row in this table is "public": it shows on the code card. Hangul words are also accepted when typed with an English keyboard. */
 const CHS=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<str.length;i++){c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
-const CODES=[{id:"xmas26",hw:["4062ktdeis","2cd7n5ciyu0"],from:"2026-12-25",to:"2027-01-03",tk:{x:1},xn:1,col:["w_xmas","s_santa","s_xtree"]}],IG="https://www.instagram.com/ouchkorean/",KEY="ml_save_v2";
+const CODES=[{id:"xmas26",hw:["4062ktdeis","2cd7n5ciyu0"],from:"2026-12-23",to:"2027-01-03",tk:{x:1},xn:1,col:["w_xmas","s_santa","s_xtree"]}],IG="https://www.instagram.com/ouchkorean/",KEY="ml_save_v2";
 const L1=`<p><b class=ko>저는 ~예요／이에요</b> = 我是~</p><p>한국 사람 韓國人・대만 사람 台灣人・일본 사람 日本人・미국 사람 美國人<br>회사원 上班族・학생 學生・선생님 老師・의사 醫生・가수 歌手</p><p>名詞最後一個字<b>有收尾音</b> → <b class=ko>이에요</b>，<b>沒有</b> → <b class=ko>예요</b></p><p><b class=ko>~이/가 아니에요</b> = 不是~</p>`;
 const L2=`<p><b class=ko>이거는・그거는・저거는 ~이에요／예요</b></p><p>이거 這個（在我旁邊）・그거 那個（在你旁邊）・저거 那個（在遠處）</p><p>연필 鉛筆・지우개 橡皮擦・책 書・가방 書包・시계 時鐘・의자 椅子</p><p><b class=ko>~이/가 있어요</b> = 有~，<b class=ko>~이/가 없어요</b> = 沒有~</p><p><b class=ko>선생님의 가방</b> = 老師的書包（의 = 的）</p>`;
 const JOBS=["學生","上班族","老師","醫生"];
@@ -628,7 +628,7 @@ const st=app?`<p><b>你現在是在 App 裡面打開的</b><br>請先點右上�
 const steps=ios?`<ol class="a2l"><li>用 <b>Safari</b> 打開這一頁</li><li>點下方的「分享」按鈕（方框加上箭頭）</li><li>往下找「<b>加入主畫面</b>」</li><li>按右上角「新增」</li></ol>`:`<ol class="a2l"><li>用 <b>Chrome</b> 打開這一頁</li><li>點右上角「⋮」</li><li>選「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」</li></ol>`;
 sheet(`<div class="top"><span>放到手機桌面</span></div><p>放好之後，手機桌面會出現 하나 的圖示，點一下就能全螢幕開店，像 App 一樣。</p>${bip&&!ios?`<button class="btn" data-act="a2i">直接安裝到手機桌面</button><p class="note" style="text-align:center;margin:4px 0 10px">或照下面的步驟</p>`:""}${st}${steps}<p class="fb"><b>進度要搬過去</b><br>桌面上的小舖是另一份存檔。先在設定按「複製存檔碼」，打開桌面上的小舖後，到設定貼上存檔碼，再按「套用」。</p><button class="btn alt" data-act="a2b">回設定</button>`)}
 function a2warn(){if(D.a2w||!A2S()||!D.intro)return;D.a2w=1;save();setTimeout(()=>{if(TAB!=="hub"||document.querySelector(".mo"))return;modal(`<h2>小舖放到桌面了！</h2><p>以後從桌面點 하나 的圖示，就能直接開店。</p><p class="fb"><b>先備份一下存檔碼</b><br>刪掉桌面圖示、換手機或清除資料，進度都會一起不見。先複製存檔碼，貼到備忘錄保存，之後貼回去就能接著玩。</p><button class="btn" data-act="a2c">去複製存檔碼</button>`)},1500)}
-const VER="51.0";let VNEW=null,VSEEN=null;
+const VER="51.1";let VNEW=null,VSEEN=null;
 const vchk=()=>{if(!/^https?:$/.test(location.protocol))return;fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==VER){VNEW=j.v;vshow()}}).catch(()=>{})};
 const vshow=()=>{if(!VNEW||VSEEN===VNEW||TAB!=="hub"||R||PR||document.querySelector(".mo"))return;VSEEN=VNEW;modal(`<h2>小舖有新內容了！</h2><p>按下面的按鈕，換成最新的版本。你的進度都會留著。</p><button class="btn" data-act="vup">現在更新</button>`,1)};
 setTimeout(vchk,4000);setInterval(vchk,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")vchk()});
@@ -1065,7 +1065,7 @@ const IDG=["<g><g><path d=\"M27 66q-1-42 33-42t33 42v8h-66z\" fill=\"#56628C\" s
 const SK="#545454",PB="#9DBBED",PP="#DEB4C2",PU="#CFCDE5",CR="#FFFDF8";
 // 台灣時間的日期（固定 UTC+8）。today() 不動，其他地方靠它存檔。
 const twDay=()=>new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);
-const XMAS_FROM="2026-12-25",XMAS_TO="2027-01-03";
+const XMAS_FROM="2026-12-23",XMAS_TO="2027-01-03";
 const XTEST=0;let XM=0;if(XTEST){try{XM=+(localStorage.getItem("mlXM")||0)||0}catch(e){}} // XTEST=1 只在試玩版：設定裡可以切換 0 照實際日期／1 假裝聖誕期間／2 假裝聖誕結束後
 const isXmas=()=>XM===1||(XM===0&&twDay()>=XMAS_FROM&&twDay()<=XMAS_TO);
 const XMSG="希望你喜歡我準備的聖誕禮物！接下來學韓文的路上，願你每天都很快樂。";
