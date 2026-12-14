@@ -18,3 +18,13 @@
    - 加 `--check <資料夾> <幀號,...>` 可以只輸出幾張檢查用的畫面。
 5. **音效**：執行 `python3 sfx.py sfx.wav` 產生音效，再用 ffmpeg 合進影片（`-c:v copy -c:a aac`）。
 6. **封面**：執行 `python3 covfinal.py`，產生跟帳號其他貼文同風格的封面。
+
+## 宣傳素材（限動、精選動態）
+- 預告限動：`python3 story/teaser.py`
+- 暗號教學 4 張：先用 `rec/c1.json` 或 `rec/c3.json` 錄兌換畫面的截圖，再執行 `python3 story/guide.py`
+- 引導頁：`python3 story/pointer.py`
+- 精選動態封面：`python3 hl/covers.py`
+- 封面草稿比較：`python3 covopt.py`
+
+這些程式寫的是暫存區的相對路徑（out/、rec/oC/、cards/、deco/），在新的環境要先建好這些資料夾，或改成新路徑。
+完整上架流程看 `../launch-playbook.md`。

@@ -1,0 +1,13 @@
+import sys; sys.argv=['x']
+exec(open('story/guide.py').read().split('# P1 cover')[0])
+im=base(9)
+title(im,['在找遊戲暗號嗎？'],420,84)
+text(im,['暗號怎麼拿、在哪裡換','都整理在這個精選動態 👇'],600,48,80)
+c=Image.open('hl/code_circle.png').convert('RGBA').resize((360,360),Image.LANCZOS)
+d=ImageDraw.Draw(im); d.ellipse((W/2-200,830,W/2+200,1230),outline=(215,215,222),width=10)
+im.alpha_composite(c,(int(W/2-180),850))
+f=ImageFont.truetype(MK,52); t='遊戲暗號兌換'; w=d.textlength(t,font=f); d.text(((W-w)/2,1270),t,font=f,fill=CH)
+text(im,['回到 @ouchkorean 個人頁，點這個圈圈就能看'],1400,38,60,BLUED)
+pill(im,'聖誕暗號兌換到 1/3 為止',1530,42,(250,236,241))
+im.convert('RGB').save('out/hl_game_pointer.png')
+im.convert('RGB').resize((540,960)).save('out/hl_game_pointer_s.png')
