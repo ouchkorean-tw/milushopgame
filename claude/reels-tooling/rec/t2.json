@@ -1,0 +1,1 @@
+[{"wait": 500}, {"sel": "[data-act=go]"}, {"wait": 2500}, {"adv": 10}, {"sel": "[data-n=櫃台]"}, {"wait": 5000}, {"adv": 10}, {"sel": "[data-act=xc]", "opt": 1}, {"wait": 1000}, {"rec": "RT"}, {"wait": 600}, {"sel": "[data-act=srv]"}, {"wait": 2600}, {"xy": [180, 540]}, {"wait": 1900}, {"xy": [180, 540]}, {"wait": 2600}, {"rec": false}]
