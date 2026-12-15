@@ -519,7 +519,7 @@ document.addEventListener("click",e=>{
   if(b){const n=new Date();ck[b.dataset.ckd]=(n.getMonth()+1)+"/"+n.getDate();ckSave();ckRender()}
   else if(u){delete ck[u.dataset.undo];ckSave();ckRender()}
 });
-/* 專注看某一天：點目錄只顯示那一天，點「全部」恢復 */
+/* 一次看一天：打開先顯示第 1 天，點目錄換天 */
 const mainEl=document.querySelector("main");let UNL=false;
 function regroup(){let grp="0";[...mainEl.children].forEach(el=>{
   if(el.matches(".day")){const n=el.id.replace("d","");grp=n>=4&&!UNL?"4":n}
@@ -528,7 +528,6 @@ function regroup(){let grp="0";[...mainEl.children].forEach(el=>{
 })}
 regroup();
 toc.querySelectorAll("a").forEach(a=>{const d=a.getAttribute("href").replace("#d","");a.dataset.d=d;a.dataset.l=a.textContent});
-toc.insertAdjacentHTML("afterbegin",'<a href="#" class="all cur" data-all="1">全部</a>');
 function focusDay(d){
   const g=d?(d>=4&&!UNL?"4":d):null;
   [...mainEl.children].forEach(el=>{if(el.tagName!=="STYLE")el.classList.toggle("hide",!!g&&el.dataset.g!==g&&el.dataset.g!=="all")});
@@ -536,10 +535,10 @@ function focusDay(d){
 }
 toc.addEventListener("click",e=>{
   const a=e.target.closest("a");if(!a)return;e.preventDefault();
-  if(a.dataset.all){focusDay(null);return}
   focusDay(a.dataset.d);
   (mainEl.querySelector("#d"+a.dataset.d)||mainEl).scrollIntoView({behavior:"smooth",block:"start"});
 });
+focusDay("1");
 ckRender();
 /* 付費版（第 4、5 天）：內容用解鎖碼加密，只在讀者的瀏覽器裡解開。解鎖碼記在這台裝置上。 */
 const UK="milu-u1-key",um=document.getElementById("umsg"),uc=document.getElementById("ucode"),ub=document.getElementById("ubtn");
