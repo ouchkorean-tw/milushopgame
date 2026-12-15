@@ -1,0 +1,1 @@
+[{"wait": 500}, {"sel": "[data-act=go]"}, {"wait": 2500}, {"adv": 10}, {"sel": "[data-act=dex]"}, {"wait": 1500}, {"shot": "d1"}, {"adv": 5}, {"wait": 800}, {"sel": "[data-act=dxd][data-k=jh]"}, {"wait": 1500}, {"adv": 3}, {"wait": 800}, {"shot": "d3"}]
