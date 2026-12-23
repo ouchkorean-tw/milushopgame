@@ -566,9 +566,9 @@ const zOpen=id=>{const h=HSX.find(h=>h[0]===id);return!!h&&h[6]!=="lock"};
 const zDone=id=>[0,1,2].every(k=>done(id,k))&&(zs(id).sv||[]).some(Boolean);
 const jrNew=()=>Object.keys(D.jr||{}).some(k=>D.jr[k]&&!(D.jrs||{})[k]);
 function jrnChk(){if(TAB!=="hub"||document.querySelector(".mo,.fc"))return;D.jr=D.jr||{};const nw=Z.filter(z=>JRN[z.id]&&zOpen(z.id)&&!D.jr[z.id]&&zDone(z.id));if(!nw.length)return;nw.forEach(z=>D.jr[z.id]=1);save();hudU();fly(nw.map(z=>({t:"📔 小舖日誌更新了！",s:`去客人檔案看看第 ${z.id} 單元發生了什麼。`,to:"dex"})))}
-function trgChk(){if(A2P){A2P=0;return}if(!D.intro||D.trg||TAB!=="hub"||document.querySelector(".mo,.fc,.tutd,#dlg"))return;D.trg=1;save();snd("ok");
+function trgChk(){if(A2P)return;if(!D.intro||D.trg||TAB!=="hub"||document.querySelector(".mo,.fc,.tutd,#dlg"))return;D.trg=1;save();snd("ok");
 modal(`<h2>🎖️ 試營運紀念章</h2><p style="text-align:center;font-weight:700;margin:-4px 0 8px">已登記 ✓</p><p>謝謝你在試營運期間來小舖幫忙！第二單元開張時，你就會收到「試營運紀念章」。</p><p class="fb"><b>紀念章跟著存檔走</b><br>刪掉桌面圖示、換手機或清除資料，存檔不見就拿不到喔！先把存檔碼存起來吧。</p><button class="btn" data-act="bkc">複製存檔碼</button><button class="btn alt" data-act="x">知道了</button>`,1)}
-function xCardGive(){if(!isXmas()||D.xpc||!D.intro||TAB!=="hub"||document.querySelector(".mo"))return;D.xpc=1;D.col.pc_x=have("pc_x")+1;save();snd("ok");
+function xCardGive(){if(A2P||!isXmas()||D.xpc||!D.intro||TAB!=="hub"||document.querySelector(".mo"))return;D.xpc=1;D.col.pc_x=have("pc_x")+1;save();snd("ok");
 modal(`<img class="art" style="max-height:96px" src="${IMG.correct}" alt="하나"><p class="note" style="text-align:center;margin:0">店主 하나</p><p class="q">${XMSG}</p><div style="max-width:220px;margin:4px auto 8px">${xCard()}</div><p class="fb" style="text-align:center">收到：하나 的聖誕明信片（收進手帳的照片）</p><button class="btn" data-act="jnl">去手帳看看</button>`)}
 function dexJ(){RT=1;TAB="dex";D.jr=D.jr||{};D.jrs=D.jrs||{};Object.keys(D.jr).forEach(k=>{if(D.jr[k])D.jrs[k]=1});save();hudU();
 sheet(`<div class="dxt"><button data-act="dex">客人</button><button class="on">小舖日誌</button></div>${Z.filter(z=>zOpen(z.id)).map(z=>`<div class="jrc"><b>第 ${z.id} 單元・${(z.u||"").split("・")[1]||z.n}</b>${D.jr[z.id]&&JRN[z.id]?`<p>${JRN[z.id]}</p>`:`<p class="note">這一天的日誌還沒寫好。</p>`}</div>`).join("")}<div class="jrc off"><b>🔒 真相</b><p class="note">還沒解鎖。</p></div>${nav([ib("desk","desk","回書桌"),ib("hub","home","回店舖")])}`)}
@@ -629,8 +629,8 @@ function a2hs(){const ios=A2IOS(),app=A2APP(),bip=window.__bip;
 const st=app?`<p><b>你現在是在 App 裡面打開的</b><br>請先點右上角「⋯」，選「用外部瀏覽器開啟」${ios?"（Safari）":"（Chrome）"}，再照下面的步驟做。</p>`:"";
 const steps=ios?`<ol class="a2l"><li>用 <b>Safari</b> 打開這一頁</li><li>點下方的「分享」按鈕（方框加上箭頭）</li><li>往下找「<b>加入主畫面</b>」</li><li>按右上角「新增」</li></ol>`:`<ol class="a2l"><li>用 <b>Chrome</b> 打開這一頁</li><li>點右上角「⋮」</li><li>選「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」</li></ol>`;
 sheet(`<div class="top"><span>放到手機桌面</span></div><p>放好之後，手機桌面會出現 하나 的圖示，點一下就能全螢幕開店，像 App 一樣。</p>${bip&&!ios?`<button class="btn" data-act="a2i">直接安裝到手機桌面</button><p class="note" style="text-align:center;margin:4px 0 10px">或照下面的步驟</p>`:""}${st}${steps}<p class="fb"><b>進度要搬過去</b><br>桌面上的小舖是另一份存檔。先在設定按「複製存檔碼」，打開桌面上的小舖後，到設定貼上存檔碼，再按「套用」。</p><button class="btn alt" data-act="a2b">回設定</button>`)}
-let A2P=0;function a2warn(){if(D.a2w||!A2S()||!D.intro)return;D.a2w=1;save();A2P=1;setTimeout(()=>{if(TAB!=="hub"||document.querySelector(".mo"))return;modal(`<h2>小舖放到桌面了！</h2><p>以後從桌面點 하나 的圖示，就能直接開店。</p><p class="fb"><b>先備份一下存檔碼</b><br>刪掉桌面圖示、換手機或清除資料，進度都會一起不見。先複製存檔碼，貼到備忘錄保存，之後貼回去就能接著玩。</p><button class="btn" data-act="a2c">去複製存檔碼</button>`)},1500)}
-const VER="51.2";let VNEW=null,VSEEN=null;
+let A2P=0;function a2warn(){if(D.a2w||!A2S()||!D.intro)return;A2P=1;setTimeout(()=>{A2P=0;if(TAB!=="hub"||document.querySelector(".mo"))return;D.a2w=1;save();modal(`<h2>小舖放到桌面了！</h2><p>以後從桌面點 하나 的圖示，就能直接開店。</p><p class="fb"><b>先備份一下存檔碼</b><br>刪掉桌面圖示、換手機或清除資料，進度都會一起不見。先複製存檔碼，貼到備忘錄保存，之後貼回去就能接著玩。</p><button class="btn" data-act="a2c">去複製存檔碼</button>`)},1500)}
+const VER="51.3";let VNEW=null,VSEEN=null;
 const vchk=()=>{if(!/^https?:$/.test(location.protocol))return;fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==VER){VNEW=j.v;vshow()}}).catch(()=>{})};
 const vshow=()=>{if(!VNEW||VSEEN===VNEW||TAB!=="hub"||R||PR||document.querySelector(".mo"))return;VSEEN=VNEW;modal(`<h2>小舖有新內容了！</h2><p>按下面的按鈕，換成最新的版本。你的進度都會留著。</p><button class="btn" data-act="vup">現在更新</button>`,1)};
 setTimeout(vchk,4000);setInterval(vchk,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")vchk()});
@@ -733,73 +733,74 @@ ${ba.join("")}${ISS.length<=4?`<g style="filter:url(#wob)"><rect x="92" y="490" 
 sheet(`<div class="top"><span>商品小舖</span>${chips()}</div><div class="sc pq" id="stg"><div class="stbox">${art}${hits.join("")}</div></div>`);$.firstChild.classList.add("fs");
 guide("prod",["這裡是商品小舖。點封面，可以看介紹和購買連結。"])}
 const PQ=[
-{id:"o1",t:"o",zh:"我是學生",o:["저는","학생","이에요"],a:["저는","학생","이에요"],e:"학생 的 생 有收尾音 → 이에요。"},
-{id:"o2",t:"o",zh:"我是記者",o:["예요","저는","기자"],a:["저는","기자","예요"],e:"기자 沒有收尾音 → 예요。"},
-{id:"o3",t:"o",zh:"我是演員",o:["이에요","저는","배우","예요"],a:["저는","배우","예요"],e:"배우 沒有收尾音 → 예요，이에요 用不到。"},
-{id:"o4",t:"o",zh:"我是廚師",o:["저는","요리사","예요"],a:["저는","요리사","예요"],e:"요리사 沒有收尾音 → 예요。"},
-{id:"o5",t:"o",zh:"我是美國人",o:["이에요","저는","미국 사람"],a:["저는","미국 사람","이에요"],e:"사람 有收尾音 ㅁ → 이에요。"},
-{id:"o6",t:"o",zh:"我不是日本人",o:["아니에요","저는","일본 사람이"],a:["저는","일본 사람이","아니에요"],e:"~이/가 아니에요 = 不是~。사람 有收尾音 → 이。"},
-{id:"o7",t:"o",zh:"我不是大學生",o:["대학생이","아니에요","저는"],a:["저는","대학생이","아니에요"],e:"대학생 有收尾音 ㅇ → 이 아니에요。"},
-{id:"o8",t:"o",zh:"這是橡皮擦",o:["예요","이거는","지우개"],a:["이거는","지우개","예요"],e:"이거 = 這個。지우개 沒有收尾音 → 예요。"},
-{id:"o9",t:"o",zh:"那邊那個是時鐘",o:["저거는","시계","예요"],a:["저거는","시계","예요"],e:"저거 = 那個（在遠處）。시계 沒有收尾音 → 예요。"},
-{id:"o10",t:"o",zh:"那是서연的書",o:["그거는","서연의","책","이에요"],a:["그거는","서연의","책","이에요"],e:"의 = 的。책 有收尾音 ㄱ → 이에요。"},
-{id:"o11",t:"o",zh:"這是준호的書包",o:["이거는","준호의","가방","이에요"],a:["이거는","준호의","가방","이에요"],e:"가방 有收尾音 ㅇ → 이에요。"},
-{id:"o12",t:"o",zh:"有時鐘",o:["있어요","시계가"],a:["시계가","있어요"],e:"시계 沒有收尾音 → 가。~이/가 있어요 = 有~。"},
-{id:"o13",t:"o",zh:"沒有書包",o:["가방이","없어요"],a:["가방이","없어요"],e:"가방 有收尾音 → 이。~이/가 없어요 = 沒有~。"},
-{id:"o14",t:"o",zh:"你是哪國人？",o:["사람이에요?","어느","나라"],a:["어느","나라","사람이에요?"],e:"어느 나라 = 哪個國家。사람 有收尾音 ㅁ → 이에요。"},
-{id:"o15",t:"o",zh:"你叫什麼名字？",o:["뭐예요?","이름이"],a:["이름이","뭐예요?"],e:"이름 = 名字，뭐예요? = 是什麼？이름 有收尾音 ㅁ → 이。"},
-{id:"o16",t:"o",zh:"你的職業是什麼？",o:["뭐예요?","직업이"],a:["직업이","뭐예요?"],e:"직업 = 職業，有收尾音 ㅂ → 이。"},
-{id:"o17",t:"o",zh:"你的電子郵件地址是什麼？",o:["주소가","뭐예요?","메일"],a:["메일","주소가","뭐예요?"],e:"메일 주소 = 電子郵件地址。주소 沒有收尾音 → 가。"},
-{id:"o18",t:"o",zh:"서연小姐是上班族",o:["회사원이에요","서연","씨는"],a:["서연","씨는","회사원이에요"],e:"名字＋씨 是有禮貌的稱呼。씨 沒有收尾音 → 는。"},
-{id:"o19",t:"o",zh:"我是越南人",o:["이에요","베트남 사람","저는"],a:["저는","베트남 사람","이에요"],e:"베트남 사람 = 越南人。사람 有收尾音 ㅁ → 이에요。"},
-{id:"o20",t:"o",zh:"我不是中國人",o:["아니에요","중국 사람이","저는"],a:["저는","중국 사람이","아니에요"],e:"중국 사람 = 中國人。~이/가 아니에요 = 不是~。"},
-{id:"f1",t:"f",s:"저는 의사＿＿.",c:["이에요","예요"],a:1,e:"의사 的 사 沒有收尾音 → 예요。"},
-{id:"f2",t:"f",s:"저는 학생＿＿.",c:["이에요","예요"],a:0,e:"학생 的 생 有收尾音 ㅇ → 이에요。"},
-{id:"f3",t:"f",s:"저는 가수＿＿.",c:["이에요","예요"],a:1,e:"가수 沒有收尾音 → 예요。"},
-{id:"f4",t:"f",s:"저는 회사원＿＿.",c:["이에요","예요"],a:0,e:"회사원 有收尾音 ㄴ → 이에요。"},
-{id:"f5",t:"f",s:"저는 운동선수＿＿.",c:["이에요","예요"],a:1,e:"운동선수 沒有收尾音 → 예요。"},
-{id:"f6",t:"f",s:"저＿＿ 프랑스 사람이에요.",c:["는","은"],a:0,e:"저 沒有收尾音 → 는。"},
-{id:"f7",t:"f",s:"저는 일본 사람＿＿ 아니에요.",c:["이","가"],a:0,e:"사람 有收尾音 → 이 아니에요。"},
-{id:"f8",t:"f",s:"저는 의사＿＿ 아니에요.",c:["이","가"],a:1,e:"의사 沒有收尾音 → 가 아니에요。"},
-{id:"f9",t:"f",s:"이거는 책＿＿.",c:["이에요","예요"],a:0,e:"책 有收尾音 ㄱ → 이에요。"},
-{id:"f10",t:"f",s:"이거는 의자＿＿.",c:["이에요","예요"],a:1,e:"의자 沒有收尾音 → 예요。"},
-{id:"f11",t:"f",s:"그거는 서연＿＿ 책이에요.",c:["의","이"],a:0,e:"서연의 책 = 서연的書。의 = 的。"},
-{id:"f12",t:"f",s:"시계＿＿ 있어요.",c:["이","가"],a:1,e:"시계 沒有收尾音 → 가 있어요。"},
-{id:"f13",t:"f",s:"책＿＿ 없어요.",c:["이","가"],a:0,e:"책 有收尾音 → 이 없어요。"},
-{id:"f14",t:"f",s:"어느 나라 사람＿＿?",c:["이에요","예요"],a:0,e:"사람 有收尾音 ㅁ → 이에요。어느 나라 사람이에요? = 你是哪國人？"},
-{id:"f15",t:"f",s:"이름＿＿ 뭐예요?",c:["이","가"],a:0,e:"이름 有收尾音 ㅁ → 이。이름이 뭐예요? = 你叫什麼名字？"},
-{id:"f16",t:"f",s:"직업＿＿ 뭐예요?",c:["이","가"],a:0,e:"직업 有收尾音 ㅂ → 이。직업이 뭐예요? = 你的職業是什麼？"},
-{id:"f17",t:"f",s:"메일 주소＿＿ 뭐예요?",c:["이","가"],a:1,e:"주소 沒有收尾音 → 가。메일 주소가 뭐예요? = 你的電子郵件地址是什麼？"},
-{id:"f18",t:"f",s:"준호 ＿＿, 안녕하세요.",c:["씨","예요"],a:0,e:"名字＋씨 是有禮貌的稱呼，像「～先生／～小姐」。"},
-{id:"f19",t:"f",s:"저는 브라질 사람＿＿.",c:["이에요","예요"],a:0,e:"브라질 사람 = 巴西人。사람 有收尾音 ㅁ → 이에요。"},
-{id:"f20",t:"f",s:"저는 몽골 사람＿＿ 아니에요.",c:["이","가"],a:0,e:"몽골 사람 = 蒙古人。사람 有收尾音 → 이 아니에요。"},
-{id:"e1",t:"e",w:["저는","의사이에요"],x:1,fix:"저는 의사예요",e:"의사 沒有收尾音 → 의사예요。"},
-{id:"e2",t:"e",w:["저는","학생예요"],x:1,fix:"저는 학생이에요",e:"학생 有收尾音 → 학생이에요。"},
-{id:"e3",t:"e",w:["저는","선생님예요"],x:1,fix:"저는 선생님이에요",e:"선생님 有收尾音 ㅁ → 선생님이에요。"},
-{id:"e4",t:"e",w:["저는","가수이에요"],x:1,fix:"저는 가수예요",e:"가수 沒有收尾音 → 가수예요。"},
-{id:"e5",t:"e",w:["저는","일본","사람가","아니에요"],x:2,fix:"저는 일본 사람이 아니에요",e:"사람 有收尾音 → 사람이 아니에요。"},
-{id:"e6",t:"e",w:["저는","의사이","아니에요"],x:1,fix:"저는 의사가 아니에요",e:"의사 沒有收尾音 → 의사가 아니에요。"},
-{id:"e7",t:"e",w:["이거는","책예요"],x:1,fix:"이거는 책이에요",e:"책 有收尾音 → 책이에요。"},
-{id:"e8",t:"e",w:["이거는","지우개이에요"],x:1,fix:"이거는 지우개예요",e:"지우개 沒有收尾音 → 지우개예요。"},
-{id:"e9",t:"e",w:["시계이","있어요"],x:0,fix:"시계가 있어요",e:"시계 沒有收尾音 → 시계가。"},
-{id:"e10",t:"e",w:["가방가","없어요"],x:0,fix:"가방이 없어요",e:"가방 有收尾音 → 가방이。"},
-{id:"e11",t:"e",w:["그거는","서연이","책이에요"],x:1,fix:"그거는 서연의 책이에요",e:"「서연的書」要用 의（的），不是 이。"},
-{id:"e12",t:"e",w:["저는","미국","사람예요"],x:2,fix:"저는 미국 사람이에요",e:"사람 有收尾音 → 사람이에요。"},
-{id:"e13",t:"e",w:["이름가","뭐예요?"],x:0,fix:"이름이 뭐예요?",e:"이름 有收尾音 ㅁ → 이름이。"},
-{id:"e14",t:"e",w:["직업가","뭐예요?"],x:0,fix:"직업이 뭐예요?",e:"직업 有收尾音 ㅂ → 직업이。"},
-{id:"e15",t:"e",w:["메일","주소이","뭐예요?"],x:1,fix:"메일 주소가 뭐예요?",e:"주소 沒有收尾音 → 주소가。"},
-{id:"e16",t:"e",w:["어느","나라","사람예요?"],x:2,fix:"어느 나라 사람이에요?",e:"사람 有收尾音 → 사람이에요。"},
-{id:"e17",t:"e",w:["저는","서연","씨예요"],x:2,fix:"저는 서연이에요",e:"씨 是稱呼別人用的，介紹自己不能加 씨。"},
-{id:"e18",t:"e",w:["저는","러시아","사람예요"],x:2,fix:"저는 러시아 사람이에요",e:"러시아 사람 = 俄羅斯人。사람 有收尾音 → 사람이에요。"},
-{id:"e19",t:"e",w:["저은","말레이시아","사람이에요"],x:0,fix:"저는 말레이시아 사람이에요",e:"말레이시아 사람 = 馬來西亞人。저 沒有收尾音 → 저는。"}];
+{id:"o1",u:1,t:"o",zh:"我是學生",o:["저는","학생","이에요"],a:["저는","학생","이에요"],e:"학생 的 생 有收尾音 → 이에요。"},
+{id:"o2",u:1,t:"o",zh:"我是記者",o:["예요","저는","기자"],a:["저는","기자","예요"],e:"기자 沒有收尾音 → 예요。"},
+{id:"o3",u:1,t:"o",zh:"我是演員",o:["이에요","저는","배우","예요"],a:["저는","배우","예요"],e:"배우 沒有收尾音 → 예요，이에요 用不到。"},
+{id:"o4",u:1,t:"o",zh:"我是廚師",o:["저는","요리사","예요"],a:["저는","요리사","예요"],e:"요리사 沒有收尾音 → 예요。"},
+{id:"o5",u:1,t:"o",zh:"我是美國人",o:["이에요","저는","미국 사람"],a:["저는","미국 사람","이에요"],e:"사람 有收尾音 ㅁ → 이에요。"},
+{id:"o6",u:1,t:"o",zh:"我不是日本人",o:["아니에요","저는","일본 사람이"],a:["저는","일본 사람이","아니에요"],e:"~이/가 아니에요 = 不是~。사람 有收尾音 → 이。"},
+{id:"o7",u:1,t:"o",zh:"我不是大學生",o:["대학생이","아니에요","저는"],a:["저는","대학생이","아니에요"],e:"대학생 有收尾音 ㅇ → 이 아니에요。"},
+{id:"o8",u:2,t:"o",zh:"這是橡皮擦",o:["예요","이거는","지우개"],a:["이거는","지우개","예요"],e:"이거 = 這個。지우개 沒有收尾音 → 예요。"},
+{id:"o9",u:2,t:"o",zh:"那邊那個是時鐘",o:["저거는","시계","예요"],a:["저거는","시계","예요"],e:"저거 = 那個（在遠處）。시계 沒有收尾音 → 예요。"},
+{id:"o10",u:2,t:"o",zh:"那是서연的書",o:["그거는","서연의","책","이에요"],a:["그거는","서연의","책","이에요"],e:"의 = 的。책 有收尾音 ㄱ → 이에요。"},
+{id:"o11",u:2,t:"o",zh:"這是준호的書包",o:["이거는","준호의","가방","이에요"],a:["이거는","준호의","가방","이에요"],e:"가방 有收尾音 ㅇ → 이에요。"},
+{id:"o12",u:2,t:"o",zh:"有時鐘",o:["있어요","시계가"],a:["시계가","있어요"],e:"시계 沒有收尾音 → 가。~이/가 있어요 = 有~。"},
+{id:"o13",u:2,t:"o",zh:"沒有書包",o:["가방이","없어요"],a:["가방이","없어요"],e:"가방 有收尾音 → 이。~이/가 없어요 = 沒有~。"},
+{id:"o14",u:1,t:"o",zh:"你是哪國人？",o:["사람이에요?","어느","나라"],a:["어느","나라","사람이에요?"],e:"어느 나라 = 哪個國家。사람 有收尾音 ㅁ → 이에요。"},
+{id:"o15",u:1,t:"o",zh:"你叫什麼名字？",o:["뭐예요?","이름이"],a:["이름이","뭐예요?"],e:"이름 = 名字，뭐예요? = 是什麼？이름 有收尾音 ㅁ → 이。"},
+{id:"o16",u:1,t:"o",zh:"你的職業是什麼？",o:["뭐예요?","직업이"],a:["직업이","뭐예요?"],e:"직업 = 職業，有收尾音 ㅂ → 이。"},
+{id:"o17",u:1,t:"o",zh:"你的電子郵件地址是什麼？",o:["주소가","뭐예요?","메일"],a:["메일","주소가","뭐예요?"],e:"메일 주소 = 電子郵件地址。주소 沒有收尾音 → 가。"},
+{id:"o18",u:1,t:"o",zh:"서연小姐是上班族",o:["회사원이에요","서연","씨는"],a:["서연","씨는","회사원이에요"],e:"名字＋씨 是有禮貌的稱呼。씨 沒有收尾音 → 는。"},
+{id:"o19",u:1,t:"o",zh:"我是越南人",o:["이에요","베트남 사람","저는"],a:["저는","베트남 사람","이에요"],e:"베트남 사람 = 越南人。사람 有收尾音 ㅁ → 이에요。"},
+{id:"o20",u:1,t:"o",zh:"我不是中國人",o:["아니에요","중국 사람이","저는"],a:["저는","중국 사람이","아니에요"],e:"중국 사람 = 中國人。~이/가 아니에요 = 不是~。"},
+{id:"f1",u:1,t:"f",s:"저는 의사＿＿.",c:["이에요","예요"],a:1,e:"의사 的 사 沒有收尾音 → 예요。"},
+{id:"f2",u:1,t:"f",s:"저는 학생＿＿.",c:["이에요","예요"],a:0,e:"학생 的 생 有收尾音 ㅇ → 이에요。"},
+{id:"f3",u:1,t:"f",s:"저는 가수＿＿.",c:["이에요","예요"],a:1,e:"가수 沒有收尾音 → 예요。"},
+{id:"f4",u:1,t:"f",s:"저는 회사원＿＿.",c:["이에요","예요"],a:0,e:"회사원 有收尾音 ㄴ → 이에요。"},
+{id:"f5",u:1,t:"f",s:"저는 운동선수＿＿.",c:["이에요","예요"],a:1,e:"운동선수 沒有收尾音 → 예요。"},
+{id:"f6",u:1,t:"f",s:"저＿＿ 프랑스 사람이에요.",c:["는","은"],a:0,e:"저 沒有收尾音 → 는。"},
+{id:"f7",u:1,t:"f",s:"저는 일본 사람＿＿ 아니에요.",c:["이","가"],a:0,e:"사람 有收尾音 → 이 아니에요。"},
+{id:"f8",u:1,t:"f",s:"저는 의사＿＿ 아니에요.",c:["이","가"],a:1,e:"의사 沒有收尾音 → 가 아니에요。"},
+{id:"f9",u:2,t:"f",s:"이거는 책＿＿.",c:["이에요","예요"],a:0,e:"책 有收尾音 ㄱ → 이에요。"},
+{id:"f10",u:2,t:"f",s:"이거는 의자＿＿.",c:["이에요","예요"],a:1,e:"의자 沒有收尾音 → 예요。"},
+{id:"f11",u:2,t:"f",s:"그거는 서연＿＿ 책이에요.",c:["의","이"],a:0,e:"서연의 책 = 서연的書。의 = 的。"},
+{id:"f12",u:2,t:"f",s:"시계＿＿ 있어요.",c:["이","가"],a:1,e:"시계 沒有收尾音 → 가 있어요。"},
+{id:"f13",u:2,t:"f",s:"책＿＿ 없어요.",c:["이","가"],a:0,e:"책 有收尾音 → 이 없어요。"},
+{id:"f14",u:1,t:"f",s:"어느 나라 사람＿＿?",c:["이에요","예요"],a:0,e:"사람 有收尾音 ㅁ → 이에요。어느 나라 사람이에요? = 你是哪國人？"},
+{id:"f15",u:1,t:"f",s:"이름＿＿ 뭐예요?",c:["이","가"],a:0,e:"이름 有收尾音 ㅁ → 이。이름이 뭐예요? = 你叫什麼名字？"},
+{id:"f16",u:1,t:"f",s:"직업＿＿ 뭐예요?",c:["이","가"],a:0,e:"직업 有收尾音 ㅂ → 이。직업이 뭐예요? = 你的職業是什麼？"},
+{id:"f17",u:1,t:"f",s:"메일 주소＿＿ 뭐예요?",c:["이","가"],a:1,e:"주소 沒有收尾音 → 가。메일 주소가 뭐예요? = 你的電子郵件地址是什麼？"},
+{id:"f18",u:1,t:"f",s:"준호 ＿＿, 안녕하세요.",c:["씨","예요"],a:0,e:"名字＋씨 是有禮貌的稱呼，像「～先生／～小姐」。"},
+{id:"f19",u:1,t:"f",s:"저는 브라질 사람＿＿.",c:["이에요","예요"],a:0,e:"브라질 사람 = 巴西人。사람 有收尾音 ㅁ → 이에요。"},
+{id:"f20",u:1,t:"f",s:"저는 몽골 사람＿＿ 아니에요.",c:["이","가"],a:0,e:"몽골 사람 = 蒙古人。사람 有收尾音 → 이 아니에요。"},
+{id:"e1",u:1,t:"e",w:["저는","의사이에요"],x:1,fix:"저는 의사예요",e:"의사 沒有收尾音 → 의사예요。"},
+{id:"e2",u:1,t:"e",w:["저는","학생예요"],x:1,fix:"저는 학생이에요",e:"학생 有收尾音 → 학생이에요。"},
+{id:"e3",u:1,t:"e",w:["저는","선생님예요"],x:1,fix:"저는 선생님이에요",e:"선생님 有收尾音 ㅁ → 선생님이에요。"},
+{id:"e4",u:1,t:"e",w:["저는","가수이에요"],x:1,fix:"저는 가수예요",e:"가수 沒有收尾音 → 가수예요。"},
+{id:"e5",u:1,t:"e",w:["저는","일본","사람가","아니에요"],x:2,fix:"저는 일본 사람이 아니에요",e:"사람 有收尾音 → 사람이 아니에요。"},
+{id:"e6",u:1,t:"e",w:["저는","의사이","아니에요"],x:1,fix:"저는 의사가 아니에요",e:"의사 沒有收尾音 → 의사가 아니에요。"},
+{id:"e7",u:2,t:"e",w:["이거는","책예요"],x:1,fix:"이거는 책이에요",e:"책 有收尾音 → 책이에요。"},
+{id:"e8",u:2,t:"e",w:["이거는","지우개이에요"],x:1,fix:"이거는 지우개예요",e:"지우개 沒有收尾音 → 지우개예요。"},
+{id:"e9",u:2,t:"e",w:["시계이","있어요"],x:0,fix:"시계가 있어요",e:"시계 沒有收尾音 → 시계가。"},
+{id:"e10",u:2,t:"e",w:["가방가","없어요"],x:0,fix:"가방이 없어요",e:"가방 有收尾音 → 가방이。"},
+{id:"e11",u:2,t:"e",w:["그거는","서연이","책이에요"],x:1,fix:"그거는 서연의 책이에요",e:"「서연的書」要用 의（的），不是 이。"},
+{id:"e12",u:1,t:"e",w:["저는","미국","사람예요"],x:2,fix:"저는 미국 사람이에요",e:"사람 有收尾音 → 사람이에요。"},
+{id:"e13",u:1,t:"e",w:["이름가","뭐예요?"],x:0,fix:"이름이 뭐예요?",e:"이름 有收尾音 ㅁ → 이름이。"},
+{id:"e14",u:1,t:"e",w:["직업가","뭐예요?"],x:0,fix:"직업이 뭐예요?",e:"직업 有收尾音 ㅂ → 직업이。"},
+{id:"e15",u:1,t:"e",w:["메일","주소이","뭐예요?"],x:1,fix:"메일 주소가 뭐예요?",e:"주소 沒有收尾音 → 주소가。"},
+{id:"e16",u:1,t:"e",w:["어느","나라","사람예요?"],x:2,fix:"어느 나라 사람이에요?",e:"사람 有收尾音 → 사람이에요。"},
+{id:"e17",u:1,t:"e",w:["저는","서연","씨예요"],x:2,fix:"저는 서연이에요",e:"씨 是稱呼別人用的，介紹自己不能加 씨。"},
+{id:"e18",u:1,t:"e",w:["저는","러시아","사람예요"],x:2,fix:"저는 러시아 사람이에요",e:"러시아 사람 = 俄羅斯人。사람 有收尾音 → 사람이에요。"},
+{id:"e19",u:1,t:"e",w:["저은","말레이시아","사람이에요"],x:0,fix:"저는 말레이시아 사람이에요",e:"말레이시아 사람 = 馬來西亞人。저 沒有收尾音 → 저는。"}];
+const pqOpen=q=>zOpen(q.u||1),PQO=()=>PQ.filter(pqOpen),wrO=()=>{const ok=new Set(PQO().map(q=>q.id));return D.wr.filter(x=>ok.has(x))};
 const PT={o:["句子重組","a_g0"],f:["填空","a_g0"],e:["找錯","a_g0"]};
 let PR=null;
 const today=()=>new Date().toISOString().slice(0,10);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function prac(){xSkin();RT=1;TAB="prac";PR=null;const first=!(D.gs||D.tg.prac||TUTM),hint=!TUTM&&!first&&!D.tg.kc&&(D.tg.kn||0)<3;if(!TUTM&&!first){D.tg.kn=(D.tg.kn||0)+1;save()}const cnt=t=>PQ.filter(q=>q.t===t),ms=t=>cnt(t).filter(q=>(D.mp[q.id]||0)>=2).length;
+function prac(){xSkin();RT=1;TAB="prac";PR=null;const first=!(D.gs||D.tg.prac||TUTM),hint=!TUTM&&!first&&!D.tg.kc&&(D.tg.kn||0)<3;if(!TUTM&&!first){D.tg.kn=(D.tg.kn||0)+1;save()}const cnt=t=>PQO().filter(q=>q.t===t),ms=t=>cnt(t).filter(q=>(D.mp[q.id]||0)>=2).length;
 const cell=(t,x,y,lb,sub)=>`<button class="hs o pcell" data-act="pst" data-t="${t}" aria-label="${lb}" style="left:${x/3.6}%;top:${y/6.4}%;width:${130/3.6}%;height:${118/6.4}%"><b>${lb}</b><small>${sub}</small></button>`;
-sheet(`<div class="sc" id="stg"><div class="stbox"><img class="bg" src="${IMG.prbg}" alt="練習間"><div class="ptt">練習間<small>只賺人氣，不扣分，沒有時間限制</small></div>${kcw(hint)}${cell("o",40,148,"句子重組","熟練 "+ms("o")+"/"+cnt("o").length)}${cell("f",190,148,"填空","熟練 "+ms("f")+"/"+cnt("f").length)}${cell("e",40,276,"找錯","熟練 "+ms("e")+"/"+cnt("e").length)}${cell("w",190,276,"錯題本",D.wr.length?D.wr.length+" 題":"還沒有錯題")}<img class="prp" src="${IMG.a_st0}" alt="店員"></div></div>`);$.firstChild.classList.add("fs");guide("prac",["練習不扣分，只賺人氣。點黑板上的圖案選題型。","桌上的學習卡，可以免費索取完整版。"]);}
-function pst(t){TAB="prac";let pool=t==="w"?PQ.filter(q=>D.wr.includes(q.id)):PQ.filter(q=>q.t===t);if(!pool.length){prac();return}PR={t,qs:shuf(pool).slice(0,8),i:0,ok:0,xp:0,ans:[],done:false};pq()}
+sheet(`<div class="sc" id="stg"><div class="stbox"><img class="bg" src="${IMG.prbg}" alt="練習間"><div class="ptt">練習間<small>只賺人氣，不扣分，沒有時間限制</small></div>${kcw(hint)}${cell("o",40,148,"句子重組","熟練 "+ms("o")+"/"+cnt("o").length)}${cell("f",190,148,"填空","熟練 "+ms("f")+"/"+cnt("f").length)}${cell("e",40,276,"找錯","熟練 "+ms("e")+"/"+cnt("e").length)}${cell("w",190,276,"錯題本",wrO().length?wrO().length+" 題":"還沒有錯題")}<img class="prp" src="${IMG.a_st0}" alt="店員"></div></div>`);$.firstChild.classList.add("fs");guide("prac",["練習不扣分，只賺人氣。點黑板上的圖案選題型。","桌上的學習卡，可以免費索取完整版。"]);}
+function pst(t){TAB="prac";let pool=t==="w"?PQO().filter(q=>D.wr.includes(q.id)):PQO().filter(q=>q.t===t);if(!pool.length){prac();return}PR={t,qs:shuf(pool).slice(0,8),i:0,ok:0,xp:0,ans:[],done:false};pq()}
 function pq(){const q=PR.qs[PR.i];PR.ans=[];PR.done=false;let body="";
 if(q.t==="o")body=`<p class="q">把句子排好：${q.zh}</p><div id="pa" style="min-height:56px;display:flex;flex-wrap:wrap;gap:8px;border-bottom:2px dashed var(--ink);padding:6px 0;margin:6px 0"></div><div id="pb" style="display:flex;flex-wrap:wrap;gap:8px"></div><button class="btn" id="pck" data-act="pck" style="margin-top:10px">確認</button>`;
 else if(q.t==="f"&&(D.mp[q.id]||0)>=1)body=`<p class="q">這次自己打：空格裡要填什麼？</p><p class="ko" style="font-size:24px;margin:6px 0">${q.s}</p><input id="pfy" class="ty" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打出空格裡的韓文" style="width:100%;font-size:20px;padding:10px;border:2px solid var(--ink);border-radius:12px;box-sizing:border-box;margin:6px 0"><button class="btn" data-act="pft" style="width:100%;margin-top:6px">確定</button><p class="note" style="margin-top:6px">選對過一次的題目，第二次要自己打字，打對才算熟練。</p>`;
@@ -812,7 +813,7 @@ if(ok){PR.ok++;D.wr=D.wr.filter(x=>x!==q.id);if(D.pd.d!==today())D.pd={d:today()
 else{if(!D.wr.includes(q.id))D.wr.push(q.id);snd("no")}save();
 const last=PR.i===PR.qs.length-1;document.getElementById("pf").innerHTML=`<div class="fb"><b class="${ok?"g":"r"}">${ok?"答對了":"答錯了"}</b>${corr?`<p class="ko">${corr}</p>`:""}<p>${q.e}</p></div><button class="btn" data-act="pnx">${last?"看結果":"下一題"}</button>`;
 if(q.t==="o"){document.getElementById("pck").remove()}}
-function pres(){PR.fin=true;const n=PR.qs.length,ok=PR.ok,xp=PR.xp;sheet(`${pic(ok===n?"pstar3":ok>=n/2?"pcorrect":"pwrong")}<h2>練習完成</h2><p>答對 ${ok}/${n}。本次獲得 ${xp} 人氣。${D.wr.length?`錯題本裡有 ${D.wr.length} 題，可以再練。`:""}</p>${ok<n?kcRow("錯了幾題？學習卡幫你整理好了"):""}<button class="btn" data-act="pst" data-t="${PR.t}">再來一回</button>${nav([ib("prac","g0","練習間"),ib("hub","home","回店舖")])}`)}
+function pres(){PR.fin=true;const n=PR.qs.length,ok=PR.ok,xp=PR.xp;sheet(`${pic(ok===n?"pstar3":ok>=n/2?"pcorrect":"pwrong")}<h2>練習完成</h2><p>答對 ${ok}/${n}。本次獲得 ${xp} 人氣。${wrO().length?`錯題本裡有 ${wrO().length} 題，可以再練。`:""}</p>${ok<n?kcRow("錯了幾題？學習卡幫你整理好了"):""}<button class="btn" data-act="pst" data-t="${PR.t}">再來一回</button>${nav([ib("prac","g0","練習間"),ib("hub","home","回店舖")])}`)}
 const cuh=(l,t,w,h)=>`<div class="cuh" style="aspect-ratio:3/1;background-image:url(${IMG.banner});background-size:cover;background-position:center" role="img" aria-label="特寫"></div>`;
 function hudU(){document.body.classList.toggle("tut1",!D.gs&&!D.tg.stk);const show=SF!=="title"&&(!R||R.fin)&&(!PR||PR.fin);document.body.classList.toggle("shell",show);{const xs=NR&&!(R&&!R.fin)&&!(PR&&!PR.fin)&&!document.getElementById("dlg");let x=document.getElementById("xB");if(xs){if(!x){x=document.createElement("button");x.id="xB";x.className="xb";x.textContent="✕";x.setAttribute("aria-label","關閉");x.onclick=()=>ACT.xc();document.body.appendChild(x)}}else if(x)x.remove();document.body.classList.toggle("nr",!!xs)}let t=document.getElementById("hudT"),b=document.getElementById("hudB");
 if(!show){if(t)t.remove();if(b)b.remove();return}
