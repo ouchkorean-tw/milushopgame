@@ -1,0 +1,1 @@
+[{"wait":800},{"sel":"[data-act=go]"},{"wait":2500},{"fill":["#nm","민지"]},{"sel":"[data-dl=ok]"},{"wait":2000},{"adv":30,"gap":1800},{"wait":2000},{"shot":"a3"},{"eval":"document.body.innerText.replace(/\\s+/g,' ').slice(-700)"}]

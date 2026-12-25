@@ -1,0 +1,1 @@
+[{"wait":800},{"sel":"[data-act=go]"},{"wait":2500},{"sel":"[data-act=study]","js":1},{"wait":2000},{"sel":"[data-act=sdk]","js":1},{"wait":2000},{"sel":"[data-act=jnl]","js":1},{"wait":2500},{"shot":"a7a"},{"eval":"document.body.innerText.replace(/\\s+/g,' ').slice(-600)"},{"adv":8,"gap":1500},{"wait":1500},{"shot":"a7"}]

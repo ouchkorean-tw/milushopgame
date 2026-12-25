@@ -1,0 +1,1 @@
+[{"wait":800},{"sel":"[data-act=go]"},{"wait":2500},{"sel":"[data-act=hw][data-n=櫃台]","js":1},{"wait":5000},{"adv":4,"gap":1500},{"wait":1000},{"sel":"[data-act=hub]","js":1},{"wait":2000},{"shot":"p8"}]

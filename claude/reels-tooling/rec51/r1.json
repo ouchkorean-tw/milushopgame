@@ -1,0 +1,4 @@
+[{"wait":800},{"sel":"[data-act=go]"},{"wait":2500},{"sel":"[data-act=study]","js":1},{"wait":2500},
+{"rec":"A"},{"wait":1000},{"sel":"[data-act=sa][data-k=write]","js":1},{"wait":5500},{"rec":0},
+{"wait":4000},{"sel":"[data-act=hub]","js":1},{"wait":1500},{"sel":"[data-act=study]","js":1},{"wait":2500},
+{"rec":"B"},{"wait":300},{"sel":"[data-act=sa][data-k=read]","js":1},{"wait":5500},{"rec":0}]
