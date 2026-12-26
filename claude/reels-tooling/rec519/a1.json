@@ -1,0 +1,4 @@
+[{"wait":500},{"rec":"R1"},{"wait":4000},{"sel":"[data-act=go]","js":1},{"wait":600},{"rec":0},{"wait":2500},{"fill":["#nm","민지"]},{"sel":"[data-dl=ok]","js":1},{"wait":1500},
+{"eval":"(D.tg=Object.assign(D.tg||{},{cdc:1,coin:1,counter:1,kc:1,kn:1,out:1,prac:1,prach:1,q1:1,r1:1,shelf:1,shelfh:1,stk:1,surv:1}),save(),JSON.stringify(D.tg))"},
+{"rec":"R5"},{"adv":40,"until":".mo","gap":1500},{"wait":5500},{"rec":0},{"shot":"k5"},
+{"eval":"document.querySelector('.mo')?document.querySelector('.mo').innerText.replace(/\\s+/g,' ').slice(0,200):'nomo'"}]

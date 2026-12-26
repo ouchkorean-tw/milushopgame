@@ -1,0 +1,5 @@
+[{"wait":800},{"sel":"[data-act=go]","js":1},{"wait":2500},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":1000},{"adv":10},
+{"eval":"(D.coins=110,save(),D.coins)"},{"sel":"[data-act=study]","js":1},{"wait":2500},{"adv":10},{"shot":"st"},{"sel":"[data-act=out]","js":1},{"wait":2500},{"adv":10},{"shot":"out"},
+{"sel":"[data-act=by][data-t=c]","js":1},{"wait":1600},{"shot":"out2"},{"eval":"[...document.querySelectorAll('[data-act=tgo]')].map(e=>JSON.stringify(e.dataset)+e.innerText)"},
+{"rec":"R4a"},{"wait":500},{"sel":"[data-act=tgo][data-g='0']","js":1},{"wait":2300},{"rec":0},{"wait":8000},{"shot":"back"},{"sel":"[data-act=jnl]","js":1},{"wait":2500},{"adv":10},{"shot":"j"},
+{"rand":0.5},{"rec":"R4b"},{"wait":500},{"sel":"[data-act=jpl][data-id=st_c0]","js":1},{"wait":2300},{"rec":0},{"rand":null},{"shot":"k4"}]
