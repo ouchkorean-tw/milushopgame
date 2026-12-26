@@ -1,0 +1,2 @@
+[{"wait":800},{"sel":"[data-act=go]","js":1},{"wait":2500},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":800},{"sel":"[data-act=study]","js":1},{"wait":2500},{"adv":5},
+{"rec":"S1"},{"wait":300},{"sel":"[data-act=sa][data-k=read]"},{"wait":6000},{"rec":0}]

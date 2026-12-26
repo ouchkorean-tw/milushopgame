@@ -1,0 +1,4 @@
+[{"wait":800},{"sel":"[data-act=go]","js":1},{"wait":2500},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":1000},{"adv":5},
+{"rec":"S2"},{"wait":500},{"sel":"[data-n=櫃台]","js":1},{"wait":4400},{"rec":0},{"sel":"[data-act=srv]","js":1},{"wait":1800},
+{"adv":30,"until":"[data-act=pick]"},{"wait":1500},{"sel":"[data-act=pick]:text-is('學生')","js":1},{"wait":2500},
+{"rec":"S3"},{"wait":900},{"sel":"[data-act=pick]:text-is('예요')"},{"wait":2000},{"rec":0}]

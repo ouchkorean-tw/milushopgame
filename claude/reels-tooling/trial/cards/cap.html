@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf8"><style>
+@font-face{font-family:MK;src:url(maoken.ttf)}
+@font-face{font-family:GJ;src:url(gamja.ttf)}
+@font-face{font-family:EM;src:url(emoji.ttf)}
+html,body{margin:0;background:transparent}
+#stage{position:relative;width:1080px;height:340px;display:flex;align-items:center;justify-content:center}
+.card{max-width:800px;box-sizing:border-box;padding:22px 44px;border-radius:32px;background:rgba(84,84,84,.95);text-align:center;will-change:transform}
+.ln{white-space:nowrap;line-height:1.2;font-family:MK,GJ,EM;color:#fff;font-size:58px}
+.ln.sm{font-size:38px;color:#9EBCEC;margin-top:6px;display:inline-block}
+.ch{display:inline-block;white-space:pre}
+.hl{display:inline-block;transform-origin:50% 60%}
+</style></head><body><div id="stage"><div class="card" id="card"></div></div>
+<script>
+const PINK='#DEB5C2',WHITE='#ffffff';
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const clamp=x=>Math.min(1,Math.max(0,x));
+let S=null,chars=[],hls=[],lines=[],sm=null,emo=null;
+// spec: {lines:[[{t,hl}]], small, mode:'char'|'line', t0, gap, firstInstant, pulse:{word:time|'reveal'}, badgeDelay, stamp, emojiPop, lineGap}
+function setup(spec){S=spec;const card=document.getElementById('card');card.innerHTML='';chars=[];hls=[];lines=[];
+ spec.lines.forEach((segs,li)=>{const d=document.createElement('div');d.className='ln';card.appendChild(d);lines.push(d);
+  segs.forEach(sg=>{let host=d;if(sg.hl){const h=document.createElement('span');h.className='hl';d.appendChild(h);host=h;hls.push({el:h,li,first:chars.length,len:[...sg.t].length,mode:sg.hl});}
+   if(sg.emoji){const e=document.createElement('span');e.className='ch';e.textContent=sg.t;host.appendChild(e);emo=e;return;}
+   for(const c of sg.t){const s=document.createElement('span');s.className='ch';s.textContent=c;host.appendChild(s);chars.push({el:s,li});}});});
+ if(spec.px)lines.forEach(d=>{d.style.fontSize=spec.px+'px';d.style.lineHeight=1.15});
+ if(spec.small){const w=document.createElement('div');const d=document.createElement('div');d.className='ln sm';d.textContent=spec.small;w.appendChild(d);card.appendChild(w);sm=d;}else sm=null;
+}
+function charTime(i){ // reveal start time of char i
+ const c=chars[i];
+ if(S.firstInstant&&c.li===0)return -1;
+ let k=0;for(let j=0;j<i;j++){if(!(S.firstInstant&&chars[j].li===0))k++;}
+ return S.t0+k*S.gap;}
+function render(t){const card=document.getElementById('card');
+ // card entry
+ if(S.stamp){const st=S.stampAt;const p=clamp((t-st)/0.22);const sc=p<=0?1.35:p<0.6?1.35-(1.35-0.95)*ease(p/0.6):0.95+0.05*ease((p-0.6)/0.4);
+  card.style.opacity=clamp((t-st)/0.08);card.style.transform=`scale(${sc})`;}
+ else if(S.firstInstant){card.style.opacity=1;card.style.transform='none';}
+ else{const p=ease(t/0.18);card.style.opacity=clamp(t/0.18);card.style.transform=`translateY(${12*(1-p)}px)`;}
+ if(S.mode==='line'){
+  lines.forEach((d,li)=>{const lt=S.t0+li*S.lineGap;const p=ease((t-lt)/0.22);d.style.opacity=clamp((t-lt)/0.22);d.style.transform=`translateY(${10*(1-p)}px)`;});
+  chars.forEach(c=>{c.el.style.opacity=1;c.el.style.transform='none';});
+ }else{
+  lines.forEach(d=>{d.style.opacity=1;d.style.transform='none';});
+  chars.forEach((c,i)=>{const ct=charTime(i);const p=ease((t-ct)/0.14);c.el.style.opacity=ct<0?1:clamp((t-ct)/0.14);c.el.style.transform=ct<0?'none':`translateY(${7*(1-p)}px)`;});
+ }
+ // highlights
+ hls.forEach(h=>{let pt;
+  if(typeof h.mode==='number')pt=h.mode;
+  else if(S.mode==='line')pt=S.t0+h.li*S.lineGap+(h.mode==='stamp'?0:0.1);
+  else pt=charTime(h.first+h.len-1)+0.1;
+  const on=t>=pt;h.el.querySelectorAll('.ch').forEach(e=>e.style.color=on?PINK:WHITE);
+  let sc=1;
+  if(h.mode==='stamp'){const p=clamp((t-pt)/0.2);sc=t<pt?1.4:1.4-0.4*ease(p);}
+  else if(h.mode!=='color'){const p=(t-pt)/0.3;if(p>0&&p<1)sc=1+0.1*Math.sin(Math.PI*p);}
+  h.el.style.transform=`scale(${sc})`;});
+ if(sm){const bt=S.badgeAt;const p=clamp((t-bt)/0.25);const sc=t<bt?0:p<0.6?0.5+0.65*ease(p/0.6):1.15-0.15*ease((p-0.6)/0.4);sm.style.opacity=clamp((t-bt)/0.1);sm.style.transform=`scale(${sc})`;}
+ if(emo){const et=S.emojiAt;const p=clamp((t-et)/0.28);const sc=t<et?0:p<0.6?0.4+0.8*ease(p/0.6):1.2-0.2*ease((p-0.6)/0.4);emo.style.opacity=clamp((t-et)/0.08);emo.style.transform=`scale(${sc})`;}
+}
+window.setup=setup;window.render=render;
+</script></body></html>

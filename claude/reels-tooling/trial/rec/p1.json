@@ -1,0 +1,4 @@
+[{"wait":800},{"sel":"[data-act=go]","js":1},{"wait":2500},{"fill":["#nm","민지"]},{"sel":"[data-dl=ok]","js":1},{"wait":1500},
+{"eval":"(D.tg=Object.assign(D.tg||{},{cdc:1,coin:1,counter:1,kc:1,kn:1,out:1,prac:1,prach:1,q1:1,r1:1,shelf:1,shelfh:1,stk:1,surv:1}),save(),JSON.stringify({x:isXmas(),day:twDay()}))"},
+{"adv":40,"gap":1500},{"wait":3000},{"eval":"document.querySelector('.mo')?document.querySelector('.mo').innerText.replace(/\\s+/g,' ').slice(0,80):'nomo'"},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":2000},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":1000},
+{"sel":"[data-act=study]","js":1},{"wait":2500},{"adv":10},{"sel":"[data-act=sdk]","js":1},{"wait":2000},{"adv":10},{"sel":"[data-act=jnl]","js":1},{"wait":2500},{"adv":10},{"sel":"[data-act=hub]","js":1},{"wait":2500},{"sel":".mo [data-act=x]","opt":1,"js":1},{"wait":1000},{"shot":"hub"}]
