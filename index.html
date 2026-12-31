@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="迷路小舖">
 <meta name="theme-color" content="#EEECF7">
 <script>window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__bip=e;const b=document.getElementById("a2i");if(b)b.hidden=false});if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
-<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/maoken.css">
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly shopfront, a little whimsical, calm
    IDEA: the front door of 迷路小舖 — awning, sign, a notice board
@@ -21,11 +22,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#EEECF7,#2B3142);--paper:light-dark(#FFFDF8,#353C50);--ink:light-dark(#545454,#EEF1F8);--soft:light-dark(#7A7A88,#B9BFD0);--line:light-dark(#DDDAF0,#4A5268);--blue:#9DBBED;--pink:#DEB4C2;--pur:#CFCDE5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.ko{font-family:"Noto Sans KR","Noto Sans TC",sans-serif}
+body{font-synthesis:none;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "MilZh","Gamja Flower","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.ko{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif}
 main{max-width:880px;margin:0 auto;padding:0 clamp(26px,7vw,40px) 48px}
 header.top{max-width:880px;margin:0 auto;padding-left:clamp(26px,7vw,40px);padding-right:clamp(26px,7vw,40px)}
-h2{font-family:"Gamja Flower","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:28px 0 10px}
+h2{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:28px 0 10px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .kp{stroke:#6a5a52;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,8 +37,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 <style>
 .top{padding:18px 0 0;text-align:center}
 .top .logo{display:block;width:80px;height:auto;margin:0 auto 6px}
-.top h1{font-family:"Gamja Flower","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(44px,12vw,62px);line-height:1;margin:2px 0 0}
-.top .kr{font-family:"Gamja Flower","Noto Sans KR",sans-serif;font-size:20px;color:var(--soft);margin:2px 0 0}
+.top h1{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(44px,12vw,62px);line-height:1;margin:2px 0 0}
+.top .kr{font-family:"Gamja Flower",sans-serif;font-size:20px;color:var(--soft);margin:2px 0 0}
 .facade{margin:14px 0 0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#D6E4F8}
 .facade svg{display:block;width:100%;height:auto}
 .badge{display:inline-block;margin-top:12px;padding:3px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--pur);color:#3d3d3d;font-weight:700;font-size:14px}
@@ -73,11 +74,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
         <rect x="0" y="346" width="640" height="34" fill="#E4C79B"/>
         <path d="M150 300h110l-6 46h-98z" fill="#F2C879"/>
       </g>
-      <text x="320" y="68" font-size="24" text-anchor="middle" fill="#FFFDF8" font-family="Noto Sans TC,sans-serif" font-weight="700">奧！迷路小舖</text>
-      <text x="425" y="291" font-size="13" text-anchor="middle" fill="#545454" font-family="Noto Sans TC,sans-serif" font-weight="700">試營運中</text>
-      <svg x="270" y="150" width="104" height="190" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-ha"></g></svg>
-      <svg x="24" y="176" width="90" height="166" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-so"></g></svg>
-      <svg x="520" y="186" width="82" height="152" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-jh"></g></svg>
+      <text x="320" y="68" font-size="24" text-anchor="middle" fill="#FFFDF8" font-family="MilZh,Noto Sans TC,sans-serif" font-weight="400">奧！迷路小舖</text>
+      <text x="425" y="291" font-size="13" text-anchor="middle" fill="#545454" font-family="MilZh,Noto Sans TC,sans-serif" font-weight="400">試營運中</text>
+      <svg x="270" y="176" width="104" height="190" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-ha"></g></svg>
+      <svg x="24" y="198" width="90" height="166" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-so"></g></svg>
+      <svg x="520" y="210" width="82" height="152" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-jh"></g></svg>
     </svg>
   </div>
   <span class="badge">試營運中・免費</span>
