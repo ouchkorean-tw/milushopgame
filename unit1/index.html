@@ -16,11 +16,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#EEECF7,#2B3142);--paper:light-dark(#FFFDF8,#353C50);--ink:light-dark(#545454,#EEF1F8);--soft:light-dark(#7A7A88,#B9BFD0);--line:light-dark(#DDDAF0,#4A5268);--blue:#9DBBED;--pink:#DEB4C2;--pur:#CFCDE5;--ok:#3F7F58;--bad:#B9473F;--okbg:light-dark(#D6ECD9,#2F4A3B);--badbg:light-dark(#F6D9D5,#4F3434)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{font-synthesis:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "MilZh","Gamja Flower","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.ko{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif}.hand{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400}
+body{font-synthesis:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "MilZh","MilNum","Gamja Flower","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.ko{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif}.hand{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400}
 main{max-width:760px;margin:0 auto;padding:0 clamp(22px,6vw,36px) 56px}
 .card{background:var(--paper);border:2px solid var(--ink);border-radius:8px 22px 8px 22px;padding:22px 20px 24px;margin:28px 0;position:relative}
-.card h2{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.card h2{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
 .lead{margin:0 0 12px;color:var(--soft)}
 .tape{position:absolute;top:-11px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--pur);opacity:.9;border:1.5px solid rgba(84,84,84,.35)}
 .say{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--blue);color:#3d3d3d;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -36,8 +36,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <style>
 .hero{max-width:760px;margin:0 auto;padding:22px clamp(22px,6vw,36px) 0}
 .hero .brand{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin-bottom:8px}
-.hero .brand b{font-family:"Gamja Flower",sans-serif;font-size:22px;color:var(--ink);font-weight:400}
-.hero h1{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(40px,10vw,56px);line-height:1.05;margin:0;text-wrap:balance}
+.hero .brand b{font-family:"MilNum","Gamja Flower",sans-serif;font-size:22px;color:var(--ink);font-weight:400}
+.hero h1{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(40px,10vw,56px);line-height:1.05;margin:0;text-wrap:balance}
 .hero h1 small{display:block;font-size:.36em;color:var(--soft);margin-top:6px;font-family:"MilZh","Noto Sans TC",sans-serif}
 .scene{margin:14px 0 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#FBF1DC}
 .scene svg{display:block;width:100%;height:auto}
@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <svg x="400" y="110" width="104" height="190" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-so"></g></svg>
       <svg x="500" y="122" width="96" height="176" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-jh"></g></svg>
       <svg x="594" y="112" width="104" height="190" viewBox="0 0 120 220"><g filter="url(#wob)" id="c-sa"></g></svg>
-      <g font-family="Gamja Flower,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#545454">
+      <g font-family="MilNum,Gamja Flower,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#545454">
         <g transform="translate(90 110)"><rect x="-26" y="-15" width="52" height="22" rx="11" fill="#FFFDF8" stroke="#545454" stroke-width="2"/><text y="2">하나</text></g>
         <g transform="translate(452 112)"><rect x="-26" y="-15" width="52" height="22" rx="11" fill="#FFFDF8" stroke="#545454" stroke-width="2"/><text y="2">서연</text></g>
         <g transform="translate(548 124)"><rect x="-26" y="-15" width="52" height="22" rx="11" fill="#FFFDF8" stroke="#545454" stroke-width="2"/><text y="2">준호</text></g>
@@ -112,7 +112,7 @@ main>.hide{display:none!important}
 <main>
 <style>
 .day{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:44px 0 -6px;scroll-margin-top:16px}
-.day b{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:32px;line-height:1}
+.day b{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:32px;line-height:1}
 .day span{font-size:15px;color:var(--soft)}
 .day i{font-style:normal;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pur);color:#3d3d3d}
 </style>
@@ -250,7 +250,7 @@ main>.hide{display:none!important}
 .g .l .ko{font-size:18px;line-height:1.3}.g .l small{display:block;font-size:13px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:8px 0 0}
 .memo{position:relative;margin-top:14px;padding:14px 16px 12px;background:#FFF4D2;color:#3d3d3d;border:2px solid var(--ink);border-radius:3px;transform:rotate(-1deg);box-shadow:2px 3px 0 rgba(84,84,84,.18);font-size:16px}
-.memo b{display:block;font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:22px}
+.memo b{display:block;font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-weight:400;font-size:22px}
 .memo small{display:block;margin-top:4px;font-size:13px;color:#6b6b7a}
 .tz{margin-top:12px;padding:12px 14px;border:2px dashed var(--ink);border-radius:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .tz p{margin:0;flex:1;min-width:180px;font-size:16px}.tz b{display:block}
@@ -310,7 +310,7 @@ main>.hide{display:none!important}
 .you label{font-size:15px;font-weight:700}
 .you input,.you select{width:100%;min-height:48px;font:inherit;font-size:17px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:light-dark(#fff,#2B3142);color:var(--ink)}
 .mc{margin-top:14px;border:2px solid var(--ink);border-radius:14px;padding:14px;background:linear-gradient(135deg,light-dark(#EEF4FE,#2E3A55),light-dark(#FBEFF3,#4A3742))}
-.mc .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"Gamja Flower",sans-serif;font-size:22px;margin-bottom:6px}
+.mc .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"MilNum","Gamja Flower",sans-serif;font-size:22px;margin-bottom:6px}
 @media(min-width:560px){.you{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="card" id="you">
@@ -330,7 +330,7 @@ main>.hide{display:none!important}
 
 <style>
 .end{text-align:center;padding:10px 0 0}
-.end .big2{font-family:"Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-size:clamp(28px,7vw,38px);line-height:1.15;margin:0 0 12px}
+.end .big2{font-family:"MilNum","Gamja Flower","MilZh","Noto Sans TC",sans-serif;font-size:clamp(28px,7vw,38px);line-height:1.15;margin:0 0 12px}
 .end a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .end .sm{font-size:13px;color:var(--soft);margin:16px 0 0}
 .end .lk{display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:15px}.end .lk a{color:var(--ink)}
