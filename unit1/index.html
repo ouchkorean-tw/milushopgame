@@ -669,17 +669,25 @@ function regroup(){let grp="0";[...mainEl.children].forEach(el=>{
 regroup();
 toc.querySelectorAll("a").forEach(a=>{const d=a.getAttribute("href").replace("#d","");a.dataset.d=d;a.dataset.l=a.textContent});
 function focusDay(d){
-  stopAll();
+  stopAll();if(d)CUR=d;
   const g=d?(d>=4&&!UNL?"4":d):null;
   [...mainEl.children].forEach(el=>{if(el.tagName!=="STYLE")el.classList.toggle("hide",!!g&&el.dataset.g!==g&&el.dataset.g!=="all")});
   toc.querySelectorAll("a").forEach(a=>a.classList.toggle("cur",d?a.dataset.d===d:!!a.dataset.all));
 }
 toc.addEventListener("click",e=>{
   const a=e.target.closest("a");if(!a)return;e.preventDefault();
-  focusDay(a.dataset.d);
+  focusDay(a.dataset.d);setHash(a.dataset.d);
   (mainEl.querySelector("#d"+a.dataset.d)||mainEl).scrollIntoView({behavior:"smooth",block:"start"});
 });
-focusDay("1");
+/* DAYHASH：網址後面的 #d1～#d5 直接打開那一天（PDF 的 QR code 會用到） */
+let CUR="1";
+const hashDay=()=>{const m=/^#d([1-5])$/.exec(location.hash);return m?m[1]:null};
+function setHash(d){try{history.replaceState(null,"",location.pathname+location.search+"#d"+d)}catch(e){}}
+function toDay(d){const el=mainEl.querySelector("#d"+d);if(el)el.scrollIntoView({block:"start"})}
+function openFromHash(){const d=hashDay();if(!d)return false;focusDay(d);toDay(d);return true}
+focusDay(hashDay()||"1");
+if(hashDay()){requestAnimationFrame(()=>toDay(CUR));addEventListener("load",()=>{if(hashDay()===CUR)toDay(CUR)})}
+addEventListener("hashchange",openFromHash);
 ckRender();
 /* 付費版（第 4、5 天）：內容用解鎖碼加密，只在讀者的瀏覽器裡解開。解鎖碼記在這台裝置上。 */
 const UK="milu-u1-key",um=document.getElementById("umsg"),uc=document.getElementById("ucode"),ub=document.getElementById("ubtn");
@@ -710,16 +718,16 @@ function showPaid(p){
   const logo=document.querySelector(".brand img");
   new Function("H",p.js)({sb,speak,playP,playSeq,AUD,esc,ending,NAT,JOB,CH,SP,toastMsg,CK_MSG,ckRender,logo:logo?logo.src:""});
   regroup();ckRender();loadPaidAudio();
-  const cur=toc.querySelector("a.cur");if(cur&&!cur.dataset.all)focusDay(cur.dataset.d);
+  focusDay(CUR);
 }
 async function unlock(){
   const v=uc.value.trim();if(!v){um.textContent="請先輸入解鎖碼。";return}
   ub.disabled=true;um.textContent="解鎖中…";
-  try{const p=await openPaid(v);try{localStorage.setItem(UK,normC(v))}catch(e){}showPaid(p);toastMsg("解鎖成功！第 4、5 天打開了。")}
+  try{const p=await openPaid(v);try{localStorage.setItem(UK,normC(v))}catch(e){}showPaid(p);toDay(CUR);toastMsg("解鎖成功！第 4、5 天打開了。")}
   catch(e){um.textContent=window.crypto&&crypto.subtle?"解鎖碼不對，再確認一下（大小寫、有沒有 - 都沒關係）。":"這個瀏覽器沒辦法解鎖，換 Chrome 或 Safari 試試。";ub.disabled=false}
 }
 ub.onclick=unlock;uc.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-try{const saved=localStorage.getItem(UK);if(saved)openPaid(saved).then(showPaid).catch(()=>{try{localStorage.removeItem(UK)}catch(e){}})}catch(e){}
+try{const saved=localStorage.getItem(UK);if(saved)openPaid(saved).then(p=>{showPaid(p);if(hashDay())toDay(CUR)}).catch(()=>{try{localStorage.removeItem(UK)}catch(e){}})}catch(e){}
 }
 </script>
 </body>
